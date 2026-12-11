@@ -251,7 +251,7 @@ export function MobileActionSheet({
 
           {/* Links */}
           <a
-            href="https://github.com/mryesiller/claude-code-builder"
+            href="https://github.com/Keliqq/claude-code-builder"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300"

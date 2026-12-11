@@ -1,6 +1,7 @@
 # Claude Code Visual Builder
 
-**[ccbuilder.dev](https://ccbuilder.dev)**
+> **This is a fork of [mryesiller/claude-code-builder](https://github.com/mryesiller/claude-code-builder).**
+> Active fork: [Keliqq/claude-code-builder](https://github.com/Keliqq/claude-code-builder)
 
 A visual drag-and-drop tool for designing [Claude Code](https://docs.anthropic.com/en/docs/claude-code) project structures. Build your agents, skills, hooks, and MCP servers on a canvas — then export as a ready-to-use ZIP.
 
@@ -12,8 +13,8 @@ A visual drag-and-drop tool for designing [Claude Code](https://docs.anthropic.c
 ## Quick Start
 
 ```bash
-git clone https://github.com/anthropics/claude-code-visual-builder.git
-cd claude-code-visual-builder
+git clone https://github.com/Keliqq/claude-code-builder.git
+cd claude-code-builder
 bun install
 bun run dev
 ```

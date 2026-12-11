@@ -284,7 +284,7 @@ export function Toolbar() {
           {theme === "light" ? "🌙" : "☀️"}
         </Button>
         <a
-          href="https://github.com/mryesiller/claude-code-builder"
+          href="https://github.com/Keliqq/claude-code-builder"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors whitespace-nowrap"
