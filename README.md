@@ -14,8 +14,8 @@ A visual drag-and-drop tool for designing [Claude Code](https://docs.anthropic.c
 ```bash
 git clone https://github.com/anthropics/claude-code-visual-builder.git
 cd claude-code-visual-builder
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) and start building.
@@ -32,20 +32,20 @@ That's it. The builder generates the full `.claude/` directory structure for you
 
 ## What You Can Build
 
-| Node | What It Does |
-|------|-------------|
-| **Chef** | Root orchestrator — becomes your `CLAUDE.md` |
-| **Agent** | Subagent with its own persona, model, and tools |
-| **Skill** | Reusable prompt templates (slash commands for agents) |
-| **Command** | User-facing slash commands |
-| **MCP Server** | Connect external tools (GitHub, Slack, Postgres, etc.) |
-| **Hook** | Lifecycle hooks that run before/after tool calls |
-| **Rule** | Project-wide or path-specific coding rules |
-| **Tool Permission** | Allow/deny specific tools per agent |
-| **Memory** | Persistent memory configuration |
-| **Env Variables** | Environment variable definitions |
-| **Plugin** | Plugin configurations |
-| **Team** | Multi-agent team setups |
+| Node                | What It Does                                           |
+| ------------------- | ------------------------------------------------------ |
+| **Chef**            | Root orchestrator — becomes your `CLAUDE.md`           |
+| **Agent**           | Subagent with its own persona, model, and tools        |
+| **Skill**           | Reusable prompt templates (slash commands for agents)  |
+| **Command**         | User-facing slash commands                             |
+| **MCP Server**      | Connect external tools (GitHub, Slack, Postgres, etc.) |
+| **Hook**            | Lifecycle hooks that run before/after tool calls       |
+| **Rule**            | Project-wide or path-specific coding rules             |
+| **Tool Permission** | Allow/deny specific tools per agent                    |
+| **Memory**          | Persistent memory configuration                        |
+| **Env Variables**   | Environment variable definitions                       |
+| **Plugin**          | Plugin configurations                                  |
+| **Team**            | Multi-agent team setups                                |
 
 ## Features
 
@@ -86,26 +86,44 @@ Drop this into any project folder and Claude Code picks it up automatically.
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+Z` | Undo |
-| `Ctrl+Shift+Z` | Redo |
-| `Ctrl+D` | Duplicate selected nodes |
-| `Delete` / `Backspace` | Delete selected nodes |
+| Shortcut               | Action                   |
+| ---------------------- | ------------------------ |
+| `Ctrl+Z`               | Undo                     |
+| `Ctrl+Shift+Z`         | Redo                     |
+| `Ctrl+D`               | Duplicate selected nodes |
+| `Delete` / `Backspace` | Delete selected nodes    |
 
 ## Tech Stack
 
-Next.js 16, React 19, TypeScript, Tailwind CSS v4, React Flow, Zustand, JSZip
+TanStack Start, React 19, TypeScript, Tailwind CSS v4, React Flow, Zustand, JSZip
+
+## Deployment
+
+The production build is a standalone Nitro Node.js server (`.output/`):
+
+```bash
+bun run build
+node .output/server/index.mjs   # serves on PORT (default 3000)
+```
+
+With Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) are added globally by a Nitro plugin in `src/server/security-headers.ts`.
 
 ## Contributing
 
 1. Fork the repo
 2. Create a branch: `git checkout -b feature/my-feature`
-3. Make changes and verify: `npm run build`
+3. Make changes and verify: `bun run build`
 4. Open a pull request
 
 **Dev notes:**
-- Uses **Next.js 16** (breaking changes from earlier versions — check `node_modules/next/dist/docs/` if stuck)
+
+- Uses **TanStack Start** (Vite + Nitro) — check `node_modules/@tanstack/react-start/skills/` for bundled docs if stuck
 - UI components use **Base UI** (not Radix) — uses `render` prop, not `asChild`
 - **Tailwind v4** with `@custom-variant` for dark mode
 

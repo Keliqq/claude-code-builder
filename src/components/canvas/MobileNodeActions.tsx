@@ -1,11 +1,9 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { useReactFlow } from '@xyflow/react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { getNextId } from '@/lib/templates';
-import type { AppNode } from '@/store/useProjectStore';
-import { Pencil, Copy, Trash2 } from 'lucide-react';
+import { useMemo } from "react";
+import { useReactFlow } from "@xyflow/react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { getNextId } from "@/lib/templates";
+import type { AppNode } from "@/store/useProjectStore";
+import { Pencil, Copy, Trash2 } from "lucide-react";
 
 export function MobileNodeActions() {
   const { flowToScreenPosition } = useReactFlow();
@@ -14,18 +12,14 @@ export function MobileNodeActions() {
   const setSelectedNodeId = useProjectStore((s) => s.setSelectedNodeId);
 
   const selectedNode = nodes.find((n) => n.selected);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
-  useEffect(() => {
-    if (!selectedNode) {
-      setPos(null);
-      return;
-    }
+  const pos = useMemo(() => {
+    if (!selectedNode) return null;
     const screenPos = flowToScreenPosition({
       x: selectedNode.position.x + 100,
       y: selectedNode.position.y - 10,
     });
-    setPos({ x: screenPos.x, y: screenPos.y });
+    return { x: screenPos.x, y: screenPos.y };
   }, [selectedNode, selectedNode?.position.x, selectedNode?.position.y, flowToScreenPosition]);
 
   if (!selectedNode || !pos) return null;

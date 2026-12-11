@@ -1,15 +1,13 @@
-'use client';
-
-import { useRef, useEffect } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { useFileTree } from '@/store/selectors';
-import { exportAsZip } from '@/lib/export/zipExporter';
-import { importFromZip } from '@/lib/import/zipImporter';
-import { useThemeStore } from '@/hooks/useTheme';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { TemplateGallery } from './TemplateGallery';
-import { ValidationPanel } from './ValidationPanel';
+import { useRef, useEffect } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { useFileTree } from "@/store/selectors";
+import { exportAsZip } from "@/lib/export/zipExporter";
+import { importFromZip } from "@/lib/import/zipImporter";
+import { useThemeStore } from "@/hooks/useTheme";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { TemplateGallery } from "./TemplateGallery";
+import { ValidationPanel } from "./ValidationPanel";
 
 export function MobileActionSheet({
   open,
@@ -31,36 +29,47 @@ export function MobileActionSheet({
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onOpenChange(false);
+      if (e.key === "Escape") onOpenChange(false);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, onOpenChange]);
 
   const handleSave = () => {
     const state = useProjectStore.getState();
-    localStorage.setItem('claude-builder-project', JSON.stringify({
-      projectName: state.projectName, nodes: state.nodes, edges: state.edges,
-    }));
+    localStorage.setItem(
+      "claude-builder-project",
+      JSON.stringify({
+        projectName: state.projectName,
+        nodes: state.nodes,
+        edges: state.edges,
+      }),
+    );
     onOpenChange(false);
   };
 
   const handleLoad = () => {
-    const saved = localStorage.getItem('claude-builder-project');
+    const saved = localStorage.getItem("claude-builder-project");
     if (!saved) return;
     try {
       const data = JSON.parse(saved);
-      useProjectStore.getState().setProjectName(data.projectName || 'my-project');
+      useProjectStore.getState().setProjectName(data.projectName || "my-project");
       useProjectStore.setState({ nodes: data.nodes || [], edges: data.edges || [] });
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
     onOpenChange(false);
   };
 
   const handleShare = () => {
     const state = useProjectStore.getState();
-    const json = JSON.stringify({ projectName: state.projectName, nodes: state.nodes, edges: state.edges });
+    const json = JSON.stringify({
+      projectName: state.projectName,
+      nodes: state.nodes,
+      edges: state.edges,
+    });
     const bytes = new TextEncoder().encode(json);
-    let binary = '';
+    let binary = "";
     for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
     const encoded = btoa(binary);
     const url = `${window.location.origin}${window.location.pathname}#project=${encoded}`;
@@ -72,8 +81,13 @@ export function MobileActionSheet({
 
   const handleExport = async () => {
     setIsExporting(true);
-    try { await exportAsZip(tree); } catch { /* ignore */ }
-    finally { setIsExporting(false); }
+    try {
+      await exportAsZip(tree);
+    } catch {
+      /* ignore */
+    } finally {
+      setIsExporting(false);
+    }
     onOpenChange(false);
   };
 
@@ -84,21 +98,26 @@ export function MobileActionSheet({
       const result = await importFromZip(file);
       useProjectStore.setState({ nodes: result.nodes, edges: result.edges });
       useProjectStore.getState().setProjectName(result.projectName);
-    } catch { /* ignore */ }
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch {
+      /* ignore */
+    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
     onOpenChange(false);
   };
 
   const handleClear = () => {
     useProjectStore.setState({ nodes: [], edges: [] });
-    useProjectStore.getState().setProjectName('my-project');
+    useProjectStore.getState().setProjectName("my-project");
     onOpenChange(false);
   };
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end" onClick={() => onOpenChange(false)}>
+    <div
+      className="fixed inset-0 z-50 flex flex-col justify-end"
+      onClick={() => onOpenChange(false)}
+    >
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40" />
 
@@ -106,7 +125,7 @@ export function MobileActionSheet({
       <div
         className="relative bg-white dark:bg-gray-900 rounded-t-2xl max-h-[70vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
         onClick={(e) => e.stopPropagation()}
-        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         {/* Drag handle */}
         <div className="flex justify-center py-2">
@@ -127,24 +146,52 @@ export function MobileActionSheet({
             onClick={handleExport}
             disabled={isExporting || nodes.length === 0}
           >
-            {isExporting ? 'Exporting...' : 'Export ZIP'}
+            {isExporting ? "Exporting..." : "Export ZIP"}
           </Button>
 
           <Separator />
 
           {/* Project actions */}
           <div className="grid grid-cols-3 gap-2">
-            <Button variant="outline" size="sm" className="text-xs" onClick={handleSave}>Save</Button>
-            <Button variant="outline" size="sm" className="text-xs" onClick={handleLoad}>Load</Button>
-            <Button variant="outline" size="sm" className="text-xs" onClick={handleShare} disabled={nodes.length === 0}>Share</Button>
+            <Button variant="outline" size="sm" className="text-xs" onClick={handleSave}>
+              Save
+            </Button>
+            <Button variant="outline" size="sm" className="text-xs" onClick={handleLoad}>
+              Load
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs"
+              onClick={handleShare}
+              disabled={nodes.length === 0}
+            >
+              Share
+            </Button>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="outline" size="sm" className="text-xs" onClick={() => fileInputRef.current?.click()}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs"
+              onClick={() => fileInputRef.current?.click()}
+            >
               Import ZIP
             </Button>
-            <input ref={fileInputRef} type="file" accept=".zip" onChange={handleImport} className="hidden" />
-            <Button variant="outline" size="sm" className="text-xs text-red-600 dark:text-red-400" onClick={handleClear}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".zip"
+              onChange={handleImport}
+              className="hidden"
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs text-red-600 dark:text-red-400"
+              onClick={handleClear}
+            >
               Clear All
             </Button>
           </div>
@@ -153,10 +200,26 @@ export function MobileActionSheet({
 
           {/* Edit */}
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="outline" size="sm" className="text-xs" onClick={() => { useProjectStore.temporal.getState().undo(); onOpenChange(false); }}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs"
+              onClick={() => {
+                useProjectStore.temporal.getState().undo();
+                onOpenChange(false);
+              }}
+            >
               ↩ Undo
             </Button>
-            <Button variant="outline" size="sm" className="text-xs" onClick={() => { useProjectStore.temporal.getState().redo(); onOpenChange(false); }}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs"
+              onClick={() => {
+                useProjectStore.temporal.getState().redo();
+                onOpenChange(false);
+              }}
+            >
               ↪ Redo
             </Button>
           </div>
@@ -171,8 +234,16 @@ export function MobileActionSheet({
             <div className="flex-1">
               <ValidationPanel />
             </div>
-            <Button variant="outline" size="sm" className="text-xs" onClick={() => { toggleTheme(); onOpenChange(false); }}>
-              {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs"
+              onClick={() => {
+                toggleTheme();
+                onOpenChange(false);
+              }}
+            >
+              {theme === "light" ? "🌙 Dark" : "☀️ Light"}
             </Button>
           </div>
 

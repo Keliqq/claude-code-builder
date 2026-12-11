@@ -1,8 +1,6 @@
-'use client';
-
-import Dagre from '@dagrejs/dagre';
-import { type AppNode } from '@/store/useProjectStore';
-import { type Edge } from '@xyflow/react';
+import Dagre from "@dagrejs/dagre";
+import { type AppNode } from "@/store/useProjectStore";
+import { type Edge } from "@xyflow/react";
 
 const NODE_WIDTH = 220;
 const NODE_HEIGHT = 100;
@@ -10,7 +8,7 @@ const NODE_HEIGHT = 100;
 export function getLayoutedElements(
   nodes: AppNode[],
   edges: Edge[],
-  direction: 'TB' | 'LR' = 'TB'
+  direction: "TB" | "LR" = "TB",
 ): { nodes: AppNode[]; edges: Edge[] } {
   if (nodes.length === 0) return { nodes, edges };
 

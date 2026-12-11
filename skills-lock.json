@@ -1,0 +1,187 @@
+{
+  "skills": {
+    "code-review": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "72bb7556eaaa96d71ccf4bc0d39d50839a37a08ab6581a612303bc1ecf9b777a",
+      "skillPath": "skills/workflow/code-review/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "coding": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "43f8ccca322efdda0638c993d3df4c14cd0b035df8e281fcd4d9a4fcd0d56c60",
+      "skillPath": "skills/shared/coding/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "docs": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "e88e6d71e80376782f985d5c07eabc144156e94babc5e7d050ece4ce30b5985d",
+      "skillPath": "skills/workflow/docs/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "docs-init": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "ed2daa8e1cd93c762a3a82602ea91c6a7311bb105889a6f48d479a79440f9591",
+      "skillPath": "skills/workflow/docs-init/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "documentation": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "18d17281bb1887558bf00e915e42ba879f873de54d8b2f7c523f7122749077c4",
+      "skillPath": "skills/shared/documentation/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "grill": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "9a2d51628ddba233a5be2c3c233731972eb39bdbf002ad4b2cb18064a570bcc2",
+      "skillPath": "skills/workflow/grill/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "58a9004f372c157ef4714f43aeab4b1804b1cf8655e7f9fe3b831f428e550d32",
+      "skillPath": "skills/shared/grilling/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "implementation": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "94c4037c07e1722ac8ffd99180526d9c750423ddebbbf09b8367d0f3d198f244",
+      "skillPath": "skills/workflow/implementation/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "integration-test-analyze": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "90bb9c3564ea41fd7e8c7231300f8cbc995dd42543532ddca21e0ef362703c85",
+      "skillPath": "skills/workflow/integration-test-analyze/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "juniors-best-practice": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "337adc145be8af4075d68988ab45a78ccf7b9550c279e11f590028f97a51b93e",
+      "skillPath": "skills/practices/juniors-best-practice/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "language": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "f3d5c818aa177b9e1f7a1289537d18d57651a8b50dc33e6479fa3de1a5cbb106",
+      "skillPath": "skills/shared/language/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "migrate-radix-to-base": {
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "mr": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "82ed56cb005e6fbe37ee29b1e90eef7e5c0de8d8626b9882a85b9a58c3774459",
+      "skillPath": "skills/workflow/mr/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "mr-explain": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "6744b6f69d822bf26706a32f87f63542d32590e147098be014473069ed86bb9b",
+      "skillPath": "skills/workflow/mr-explain/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "react-hooks-best-practices": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "7a0d6c213cb865976d25c8695915a81f1b28ed7092097ec170c5b14e879d6404",
+      "skillPath": "skills/practices/react-hooks-best-practices/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "reactuse": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "7b59b1891a108d931bab8fcca8e749b2a893afe686537a93b91a7c08e7a27cc5",
+      "skillPath": "skills/packages/reactuse/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "refinement": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "3ba03a2fcecbbe5c9a07b0ad89d109cd60e9e8874421201ef4daec84a4d2101f",
+      "skillPath": "skills/workflow/refinement/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "setup": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "f17e8e27b7745766eb136e9ab88d431db6d1c978fb8fc2822773e4909a2f3651",
+      "skillPath": "skills/workflow/setup/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "testcase-analyze": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "dc968da0c8b370e31041b4c312df94c1c02d8a56af9ada44e3284ad5b219c9a9",
+      "skillPath": "skills/workflow/testcase-analyze/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "testing": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "8c0dda19f57b184f72f2c5103a008d9a60a4f8edf8bea55b1c473f2c93fdfe86",
+      "skillPath": "skills/shared/testing/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "tickets": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "e22c8d163f271af495bce1464e2b10958b05bfa43e6e1619d18d7f2d05855d08",
+      "skillPath": "skills/workflow/tickets/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "ui-sdk": {
+      "commit": "123792385d262fed6243714fc47d47025ed40097",
+      "computedHash": "5538091cb01d665527d95b848318c7653bce8dcbda85875660f8fe1286ca4c27",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
+    },
+    "unit-test-analyze": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "d750993f117fcdd4acb390871a5d9cffe038d705d00ceffc65bf76ef3e933430",
+      "skillPath": "skills/workflow/unit-test-analyze/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "5f1ef3c2e61f2067b059adf588877f7e011ab4db139e2b331a09965e8a8a8eba",
+      "skillPath": "skills/practices/react-best-practices/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "1e78b8a3da7bf74a55d4b2c1416ebda2033caf20",
+      "computedHash": "640c6f254d20c4c5e478671c61cff75e410e0c3c4e918cba12fd37390657a7c9",
+      "skillPath": "skills/practices/web-design-guidelines/SKILL.md",
+      "source": "siberiacancode/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

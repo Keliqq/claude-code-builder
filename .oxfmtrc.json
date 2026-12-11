@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "dist/**",
+    ".output/**",
+    ".next/**",
+    ".tanstack/**",
+    ".agents/**",
+    ".claude/**",
+    "src/routeTree.gen.ts",
+    "bun.lock",
+    "package-lock.json"
+  ]
+}

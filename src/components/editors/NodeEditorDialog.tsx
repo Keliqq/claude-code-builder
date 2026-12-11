@@ -1,14 +1,12 @@
-'use client';
-
-import { useProjectStore } from '@/store/useProjectStore';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { NODE_TYPES } from '@/lib/constants';
-import { AgentEditor } from './AgentEditor';
-import { ChefEditor } from './ChefEditor';
-import { SkillEditor } from './SkillEditor';
-import { HookEditor } from './HookEditor';
-import { McpEditor } from './McpEditor';
-import { GenericEditor } from './GenericEditor';
+import { useProjectStore } from "@/store/useProjectStore";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { NODE_TYPES } from "@/lib/constants";
+import { AgentEditor } from "./AgentEditor";
+import { ChefEditor } from "./ChefEditor";
+import { SkillEditor } from "./SkillEditor";
+import { HookEditor } from "./HookEditor";
+import { McpEditor } from "./McpEditor";
+import { GenericEditor } from "./GenericEditor";
 
 export function NodeEditorDialog() {
   const selectedNodeId = useProjectStore((s) => s.selectedNodeId);
@@ -23,15 +21,15 @@ export function NodeEditorDialog() {
 
   const renderEditor = () => {
     switch (selectedNode.data.nodeType) {
-      case 'chef':
+      case "chef":
         return <ChefEditor nodeId={selectedNode.id} />;
-      case 'agent':
+      case "agent":
         return <AgentEditor nodeId={selectedNode.id} />;
-      case 'skill':
+      case "skill":
         return <SkillEditor nodeId={selectedNode.id} />;
-      case 'hook':
+      case "hook":
         return <HookEditor nodeId={selectedNode.id} />;
-      case 'mcp':
+      case "mcp":
         return <McpEditor nodeId={selectedNode.id} />;
       default:
         return <GenericEditor nodeId={selectedNode.id} />;
@@ -44,7 +42,9 @@ export function NodeEditorDialog() {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span>{nodeConfig.icon}</span>
-            <span>{nodeConfig.label}: {selectedNode.data.label}</span>
+            <span>
+              {nodeConfig.label}: {selectedNode.data.label}
+            </span>
           </DialogTitle>
         </DialogHeader>
         {renderEditor()}

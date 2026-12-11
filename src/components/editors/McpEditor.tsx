@@ -1,15 +1,19 @@
-'use client';
-
-import { useState } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { type McpData, type McpServerType } from '@/lib/types';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { MCP_TEMPLATES, MCP_CATEGORIES } from '@/lib/constants';
+import { useState } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { type McpData, type McpServerType } from "@/lib/types";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { MCP_TEMPLATES, MCP_CATEGORIES } from "@/lib/constants";
 
 export function McpEditor({ nodeId }: { nodeId: string }) {
   const nodes = useProjectStore((s) => s.nodes);
@@ -17,20 +21,21 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
   const node = nodes.find((n) => n.id === nodeId)!;
   const config = node.data.config as McpData;
 
-  const isNewMcp = config.serverName === 'my-server' && config.args?.includes('@example/mcp-server');
-  const [activeTab, setActiveTab] = useState(isNewMcp ? 'template' : 'manual');
-  const [mcpFilter, setMcpFilter] = useState<string>('all');
+  const isNewMcp =
+    config.serverName === "my-server" && config.args?.includes("@example/mcp-server");
+  const [activeTab, setActiveTab] = useState(isNewMcp ? "template" : "manual");
+  const [mcpFilter, setMcpFilter] = useState<string>("all");
 
   const update = (partial: Partial<McpData>) => {
     updateNodeConfig(nodeId, partial);
   };
 
   const filteredTemplates = MCP_TEMPLATES.filter((t) => {
-    if (mcpFilter !== 'all' && t.category !== mcpFilter) return false;
+    if (mcpFilter !== "all" && t.category !== mcpFilter) return false;
     return true;
   });
 
-  const applyTemplate = (template: typeof MCP_TEMPLATES[number]) => {
+  const applyTemplate = (template: (typeof MCP_TEMPLATES)[number]) => {
     // Full reset: apply template prefill cleanly
     const fullConfig: McpData = {
       serverName: template.prefill.serverName,
@@ -41,11 +46,15 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
       env: template.prefill.env || {},
     };
     update(fullConfig);
-    setActiveTab('manual');
+    setActiveTab("manual");
   };
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+    <Tabs
+      value={activeTab}
+      onValueChange={(value) => value && setActiveTab(value)}
+      className="space-y-4"
+    >
       <TabsList>
         <TabsTrigger value="template">Templates</TabsTrigger>
         <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -56,7 +65,7 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
           {MCP_CATEGORIES.map((cat) => (
             <Badge
               key={cat.value}
-              variant={mcpFilter === cat.value ? 'default' : 'outline'}
+              variant={mcpFilter === cat.value ? "default" : "outline"}
               className="cursor-pointer text-xs"
               onClick={() => setMcpFilter(cat.value)}
             >
@@ -78,8 +87,12 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
                   {template.name}
                 </h4>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1.5">{template.description}</p>
-              <Badge variant="outline" className="text-[10px]">{template.prefill.type}</Badge>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1.5">
+                {template.description}
+              </p>
+              <Badge variant="outline" className="text-[10px]">
+                {template.prefill.type}
+              </Badge>
             </div>
           ))}
           {filteredTemplates.length === 0 && (
@@ -93,14 +106,18 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
           <Label>Server Name</Label>
           <Input
             value={config.serverName}
-            onChange={(e) => update({ serverName: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') })}
+            onChange={(e) =>
+              update({ serverName: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })
+            }
           />
         </div>
 
         <div className="space-y-2">
           <Label>Server Type</Label>
-          <Select value={config.type} onValueChange={(v) => v && update({ type: v as McpServerType })}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+          <Select value={config.type} onValueChange={(v) => v && update({ type: v })}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="stdio">stdio (local command)</SelectItem>
               <SelectItem value="http">HTTP (remote endpoint)</SelectItem>
@@ -110,12 +127,12 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
           </Select>
         </div>
 
-        {config.type === 'stdio' && (
+        {config.type === "stdio" && (
           <>
             <div className="space-y-2">
               <Label>Command</Label>
               <Input
-                value={config.command || ''}
+                value={config.command || ""}
                 onChange={(e) => update({ command: e.target.value })}
                 placeholder="npx"
               />
@@ -123,8 +140,8 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
             <div className="space-y-2">
               <Label>Args (one per line)</Label>
               <Textarea
-                value={(config.args || []).join('\n')}
-                onChange={(e) => update({ args: e.target.value.split('\n').filter(Boolean) })}
+                value={(config.args || []).join("\n")}
+                onChange={(e) => update({ args: e.target.value.split("\n").filter(Boolean) })}
                 rows={3}
                 className="font-mono text-sm"
                 placeholder="-y&#10;@anthropic/mcp-github"
@@ -133,13 +150,13 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
           </>
         )}
 
-        {(config.type === 'http' || config.type === 'sse' || config.type === 'ws') && (
+        {(config.type === "http" || config.type === "sse" || config.type === "ws") && (
           <div className="space-y-2">
             <Label>URL</Label>
             <Input
-              value={config.url || ''}
+              value={config.url || ""}
               onChange={(e) => update({ url: e.target.value })}
-              placeholder={config.type === 'ws' ? 'ws://localhost:9000' : 'http://localhost:8080'}
+              placeholder={config.type === "ws" ? "ws://localhost:9000" : "http://localhost:8080"}
             />
           </div>
         )}
@@ -147,15 +164,20 @@ export function McpEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Environment Variables (KEY=VALUE, one per line)</Label>
           <Textarea
-            value={Object.entries(config.env || {}).map(([k, v]) => `${k}=${v}`).join('\n')}
+            value={Object.entries(config.env || {})
+              .map(([k, v]) => `${k}=${v}`)
+              .join("\n")}
             onChange={(e) => {
               const env: Record<string, string> = {};
-              e.target.value.split('\n').filter(Boolean).forEach((line) => {
-                const idx = line.indexOf('=');
-                if (idx > 0) {
-                  env[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
-                }
-              });
+              e.target.value
+                .split("\n")
+                .filter(Boolean)
+                .forEach((line) => {
+                  const idx = line.indexOf("=");
+                  if (idx > 0) {
+                    env[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+                  }
+                });
               update({ env });
             }}
             rows={4}

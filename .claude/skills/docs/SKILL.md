@@ -1,0 +1,43 @@
+---
+name: docs
+description: Use when preparing documentation for a feature.
+disable-model-invocation: true
+---
+
+# Docs
+
+> Before starting, locate, read, and apply these skills:
+> - `language`
+> - `documentation`
+> - `testing`
+
+## Process
+
+### 1. Gather context
+
+Read the selected `.ai/features/NN-feature-name/spec.md`, relevant code, and existing documentation. 
+
+### 2. Plan documentation
+
+Determine which artifacts the feature requires based on its behavior, independently of whether their files or supporting infrastructure already exist. Locate and read the applicable rules before proposing files:
+
+<!-- TODO: Enable architecture documentation when `documentation/rules/architecture.md` is configured.
+- `documentations/architecture.md` — `documentation/rules/architecture.md`
+-->
+- `documentations/openapi.yaml` — `documentation/rules/openapi.md`
+- `documentations/asyncapi.yaml` — `documentation/rules/asyncapi.md`
+- `documentations/scenarios/<area>/<scenario>.puml` — `documentation/rules/sequence.md`
+- `documentations/validations/<form-name>.md` — `documentation/rules/validation.md`
+- `documentations/cases/<area>/<file>.ts` — `testing/rules/testcase-conventions.md`, `testing/rules/testcase-file-structure.md`, `testing/rules/testcase-naming.md`, `testing/rules/testcase-content.md`, `testing/rules/testcase-preconditions.md`, `testing/rules/testcase-analyze.md`
+
+Strictly follow the applicable rules when deciding artifact coverage, paths, and structure. Treat them as requirements, not recommendations; do not substitute your own conventions. If a required rule cannot be found, report it rather than guessing. If a required artifact cannot yet be created, include it in the plan and identify the blocker instead of omitting it.
+
+### 3. Review the plan
+
+Present proposed file changes grouped by artifact type in compact tables without headers. Show the path, create or update action, and brief purpose for each file. Include only needed artifacts.
+
+Ask for approval or free-form corrections. Do not write files before approval.
+
+### 4. Write documentation
+
+Create or update only approved files under `documentations/`, following the same rules. Preserve unrelated content. Ground the work in agreed requirements and verified code, return unresolved product decisions to refinement, and validate the results.

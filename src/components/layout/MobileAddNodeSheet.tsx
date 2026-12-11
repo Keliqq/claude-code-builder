@@ -1,10 +1,8 @@
-'use client';
-
-import { useState } from 'react';
-import { NODE_CATEGORIES, NODE_TYPES } from '@/lib/constants';
-import { type ClaudeNodeType } from '@/lib/types';
-import { useProjectStore } from '@/store/useProjectStore';
-import { Plus } from 'lucide-react';
+import { useState } from "react";
+import { NODE_CATEGORIES, NODE_TYPES } from "@/lib/constants";
+import { type ClaudeNodeType } from "@/lib/types";
+import { useProjectStore } from "@/store/useProjectStore";
+import { Plus } from "lucide-react";
 
 export function MobileAddNodeSheet() {
   const [open, setOpen] = useState(false);
@@ -30,7 +28,7 @@ export function MobileAddNodeSheet() {
         className="fixed z-40 right-4 shadow-lg rounded-full w-14 h-14 flex items-center justify-center
           bg-blue-600 dark:bg-blue-500 text-white active:bg-blue-700 dark:active:bg-blue-600
           transition-transform active:scale-95"
-        style={{ bottom: 'calc(3.5rem + env(safe-area-inset-bottom, 0px) + 1rem)' }}
+        style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom, 0px) + 1rem)" }}
         aria-label="Add node"
       >
         <Plus className="w-7 h-7" />
@@ -38,12 +36,15 @@ export function MobileAddNodeSheet() {
 
       {/* Bottom sheet */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-50 flex flex-col justify-end"
+          onClick={() => setOpen(false)}
+        >
           <div className="absolute inset-0 bg-black/40" />
           <div
             className="relative bg-white dark:bg-gray-900 rounded-t-2xl max-h-[60vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
             onClick={(e) => e.stopPropagation()}
-            style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+            style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
           >
             {/* Drag handle */}
             <div className="flex justify-center py-2 sticky top-0 bg-white dark:bg-gray-900 rounded-t-2xl">
@@ -71,7 +72,9 @@ export function MobileAddNodeSheet() {
                           style={{ borderLeftColor: config.color, borderLeftWidth: 3 }}
                         >
                           <span className="text-base">{config.icon}</span>
-                          <span className="text-xs font-medium text-gray-800 dark:text-gray-100 truncate">{config.label}</span>
+                          <span className="text-xs font-medium text-gray-800 dark:text-gray-100 truncate">
+                            {config.label}
+                          </span>
                         </button>
                       );
                     })}

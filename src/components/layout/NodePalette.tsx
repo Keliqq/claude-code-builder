@@ -1,16 +1,14 @@
-'use client';
-
-import { type DragEvent } from 'react';
-import { NODE_CATEGORIES, NODE_TYPES } from '@/lib/constants';
-import { type ClaudeNodeType } from '@/lib/types';
-import { Separator } from '@/components/ui/separator';
+import { type DragEvent } from "react";
+import { NODE_CATEGORIES, NODE_TYPES } from "@/lib/constants";
+import { type ClaudeNodeType } from "@/lib/types";
+import { Separator } from "@/components/ui/separator";
 
 function PaletteItem({ type }: { type: ClaudeNodeType }) {
   const config = NODE_TYPES[type];
 
   const onDragStart = (event: DragEvent) => {
-    event.dataTransfer.setData('application/claude-node-type', type);
-    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData("application/claude-node-type", type);
+    event.dataTransfer.effectAllowed = "move";
   };
 
   return (
@@ -24,7 +22,9 @@ function PaletteItem({ type }: { type: ClaudeNodeType }) {
     >
       <span className="text-lg">{config.icon}</span>
       <div className="min-w-0">
-        <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{config.label}</p>
+        <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">
+          {config.label}
+        </p>
         <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{config.description}</p>
       </div>
     </div>
@@ -33,7 +33,10 @@ function PaletteItem({ type }: { type: ClaudeNodeType }) {
 
 export function NodePalette({ width = 200 }: { width?: number }) {
   return (
-    <div className="border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col flex-shrink-0 min-h-0" style={{ width }}>
+    <div
+      className="border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col flex-shrink-0 min-h-0"
+      style={{ width }}
+    >
       <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700 shrink-0">
         <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-200">Node Palette</h2>
       </div>

@@ -1,30 +1,33 @@
-'use client';
-
-import { memo, type ReactNode } from 'react';
-import { Handle, Position } from '@xyflow/react';
-import { NODE_TYPES } from '@/lib/constants';
-import { type CanvasNodeData, type ClaudeNodeType } from '@/lib/types';
-import { useProjectStore } from '@/store/useProjectStore';
+import { memo, type ReactNode } from "react";
+import { Handle, Position } from "@xyflow/react";
+import { NODE_TYPES } from "@/lib/constants";
+import { type CanvasNodeData, type ClaudeNodeType } from "@/lib/types";
+import { useProjectStore } from "@/store/useProjectStore";
 
 // Handle configuration per node type:
 // Chef: bottom-target only (agents connect up to it)
 // Agent/Team: top-source (connects to chef) + bottom-target (receives children)
 // Leaf nodes: top-source only (connects up to agent/chef)
-type HandleConfig = { topSource?: boolean; topTarget?: boolean; bottomSource?: boolean; bottomTarget?: boolean };
+type HandleConfig = {
+  topSource?: boolean;
+  topTarget?: boolean;
+  bottomSource?: boolean;
+  bottomTarget?: boolean;
+};
 const HANDLE_CONFIG: Record<ClaudeNodeType, HandleConfig> = {
-  chef:    { bottomTarget: true },
-  agent:   { topSource: true, bottomTarget: true },
-  team:    { topSource: true, bottomTarget: true },
-  skill:   { topSource: true },
+  chef: { bottomTarget: true },
+  agent: { topSource: true, bottomTarget: true },
+  team: { topSource: true, bottomTarget: true },
+  skill: { topSource: true },
   command: { topSource: true },
-  tool:    { topSource: true },
-  mcp:     { topSource: true },
-  hook:    { topSource: true },
-  memory:  { topSource: true },
-  log:     { topSource: true },
-  rule:    { topSource: true },
-  env:     { topSource: true },
-  plugin:  { topSource: true },
+  tool: { topSource: true },
+  mcp: { topSource: true },
+  hook: { topSource: true },
+  memory: { topSource: true },
+  log: { topSource: true },
+  rule: { topSource: true },
+  env: { topSource: true },
+  plugin: { topSource: true },
 };
 
 interface BaseNodeProps {
@@ -46,15 +49,19 @@ function BaseNodeComponent({ id, data, selected, children }: BaseNodeProps) {
   const handles = HANDLE_CONFIG[data.nodeType] || {};
 
   // Get connected node labels for badges
-  const incomingLabels = incomingEdges.map((e) => {
-    const n = nodes.find((node) => node.id === e.source);
-    return n ? { type: n.data.nodeType, label: n.data.label } : null;
-  }).filter(Boolean) as { type: ClaudeNodeType; label: string }[];
+  const incomingLabels = incomingEdges
+    .map((e) => {
+      const n = nodes.find((node) => node.id === e.source);
+      return n ? { type: n.data.nodeType, label: n.data.label } : null;
+    })
+    .filter(Boolean) as { type: ClaudeNodeType; label: string }[];
 
-  const outgoingLabels = outgoingEdges.map((e) => {
-    const n = nodes.find((node) => node.id === e.target);
-    return n ? { type: n.data.nodeType, label: n.data.label } : null;
-  }).filter(Boolean) as { type: ClaudeNodeType; label: string }[];
+  const outgoingLabels = outgoingEdges
+    .map((e) => {
+      const n = nodes.find((node) => node.id === e.target);
+      return n ? { type: n.data.nodeType, label: n.data.label } : null;
+    })
+    .filter(Boolean) as { type: ClaudeNodeType; label: string }[];
 
   return (
     <div
@@ -62,14 +69,17 @@ function BaseNodeComponent({ id, data, selected, children }: BaseNodeProps) {
       className={`
         group/node relative min-w-[200px] max-w-[280px] rounded-xl border-2 shadow-md
         transition-all duration-200 cursor-pointer bg-white dark:bg-gray-800
-        ${selected ? 'ring-2 ring-blue-400 ring-offset-2 dark:ring-offset-gray-900 shadow-xl scale-[1.03]' : 'hover:shadow-lg hover:scale-[1.01]'}
+        ${selected ? "ring-2 ring-blue-400 ring-offset-2 dark:ring-offset-gray-900 shadow-xl scale-[1.03]" : "hover:shadow-lg hover:scale-[1.01]"}
       `}
       onDoubleClick={() => setSelectedNodeId(id)}
     >
       {/* Delete button — always visible on touch devices */}
       <button
         className="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center opacity-0 group-hover/node:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity hover:bg-red-600 z-10 shadow-sm"
-        onClick={(e) => { e.stopPropagation(); removeNode(id); }}
+        onClick={(e) => {
+          e.stopPropagation();
+          removeNode(id);
+        }}
         title="Delete node"
       >
         &#x2715;
@@ -85,17 +95,29 @@ function BaseNodeComponent({ id, data, selected, children }: BaseNodeProps) {
       </div>
 
       {/* Body */}
-      <div className="relative px-3 py-2.5" style={{ backgroundColor: config.bgColor, borderBottomLeftRadius: '10px', borderBottomRightRadius: '10px' }}>
+      <div
+        className="relative px-3 py-2.5"
+        style={{
+          backgroundColor: config.bgColor,
+          borderBottomLeftRadius: "10px",
+          borderBottomRightRadius: "10px",
+        }}
+      >
         <div className="hidden dark:block absolute inset-0 bg-gray-800/90 rounded-b-[10px] pointer-events-none" />
         <div className="relative">
-          <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">{data.label}</p>
+          <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
+            {data.label}
+          </p>
           {children && <div className="mt-1.5">{children}</div>}
 
           {/* Connection badges */}
           {incomingLabels.length > 0 && (
             <div className="mt-1.5 flex flex-wrap gap-1">
               {incomingLabels.map((item, i) => (
-                <span key={i} className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-700">
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-700"
+                >
                   {NODE_TYPES[item.type]?.icon} {item.label}
                 </span>
               ))}
@@ -104,7 +126,10 @@ function BaseNodeComponent({ id, data, selected, children }: BaseNodeProps) {
           {outgoingLabels.length > 0 && (
             <div className="mt-1 flex flex-wrap gap-1">
               {outgoingLabels.map((item, i) => (
-                <span key={i} className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-700">
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-700"
+                >
                   {NODE_TYPES[item.type]?.icon} {item.label}
                 </span>
               ))}

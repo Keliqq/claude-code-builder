@@ -1,12 +1,5 @@
-'use client';
-
-import {
-  BaseEdge,
-  EdgeLabelRenderer,
-  getSmoothStepPath,
-  type EdgeProps,
-} from '@xyflow/react';
-import { useProjectStore } from '@/store/useProjectStore';
+import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, type EdgeProps } from "@xyflow/react";
+import { useProjectStore } from "@/store/useProjectStore";
 
 export function DeletableEdge({
   id,
@@ -39,7 +32,7 @@ export function DeletableEdge({
         style={{
           ...style,
           strokeWidth: selected ? 3 : 2,
-          stroke: selected ? '#3b82f6' : (style?.stroke ?? '#94a3b8'),
+          stroke: selected ? "#3b82f6" : (style?.stroke ?? "#94a3b8"),
         }}
       />
       <EdgeLabelRenderer>
@@ -48,9 +41,10 @@ export function DeletableEdge({
             absolute w-5 h-5 rounded-full flex items-center justify-center
             text-[10px] leading-none cursor-pointer border shadow-sm
             transition-opacity duration-150 pointer-events-auto
-            ${selected
-              ? 'opacity-100 bg-red-500 text-white border-red-600 hover:bg-red-600'
-              : 'opacity-0 hover:opacity-100 bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-red-500 hover:text-white hover:border-red-600'
+            ${
+              selected
+                ? "opacity-100 bg-red-500 text-white border-red-600 hover:bg-red-600"
+                : "opacity-0 hover:opacity-100 bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-red-500 hover:text-white hover:border-red-600"
             }
           `}
           style={{

@@ -1,17 +1,15 @@
-'use client';
-
-import { useCallback, useEffect, useState } from 'react';
-import { FileTree } from '@/components/tree/FileTree';
-import { NodePalette } from '@/components/layout/NodePalette';
-import { CanvasFlow } from '@/components/canvas/CanvasFlow';
+import { useCallback, useEffect, useState } from "react";
+import { FileTree } from "@/components/tree/FileTree";
+import { NodePalette } from "@/components/layout/NodePalette";
+import { CanvasFlow } from "@/components/canvas/CanvasFlow";
 // ChatPanel hidden from dashboard for now — kept in repo for future use
 // import { ChatPanel } from '@/components/chat/ChatPanel';
-import { NodeEditorDialog } from '@/components/editors/NodeEditorDialog';
-import { Toolbar } from '@/components/layout/Toolbar';
-import { ResizeHandle } from '@/components/layout/ResizeHandle';
-import { useThemeStore } from '@/hooks/useTheme';
-import { useIsMobile } from '@/hooks/useIsMobile';
-import { MobileShell } from '@/components/layout/MobileShell';
+import { NodeEditorDialog } from "@/components/editors/NodeEditorDialog";
+import { Toolbar } from "@/components/layout/Toolbar";
+import { ResizeHandle } from "@/components/layout/ResizeHandle";
+import { useThemeStore } from "@/hooks/useTheme";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import { MobileShell } from "@/components/layout/MobileShell";
 
 const MIN_PANEL = 120;
 const MAX_PANEL = 500;
@@ -20,7 +18,9 @@ const clamp = (v: number) => Math.max(MIN_PANEL, Math.min(MAX_PANEL, v));
 export function AppShell() {
   const isMobile = useIsMobile();
   const initTheme = useThemeStore((s) => s.initTheme);
-  useEffect(() => { initTheme(); }, [initTheme]);
+  useEffect(() => {
+    initTheme();
+  }, [initTheme]);
 
   const [leftW, setLeftW] = useState(260);
   const [paletteW, setPaletteW] = useState(280);

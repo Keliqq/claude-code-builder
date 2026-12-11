@@ -1,11 +1,9 @@
-'use client';
-
-import { useCallback, useState, useEffect, useRef } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { NODE_TYPES } from '@/lib/constants';
-import { type ClaudeNodeType } from '@/lib/types';
-import { createDefaultNodeData, getDefaultLabel, getNextId } from '@/lib/templates';
-import { type AppNode } from '@/store/useProjectStore';
+import { useCallback, useState, useEffect, useRef } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { NODE_TYPES } from "@/lib/constants";
+import { type ClaudeNodeType } from "@/lib/types";
+import { createDefaultNodeData, getDefaultLabel, getNextId } from "@/lib/templates";
+import { type AppNode } from "@/store/useProjectStore";
 
 interface ContextMenuProps {
   nodeId: string | null;
@@ -21,12 +19,14 @@ export function NodeContextMenu({ nodeId, position, onClose }: ContextMenuProps)
 
   useEffect(() => {
     const handleClick = () => onClose();
-    const handleEsc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('click', handleClick);
-    document.addEventListener('keydown', handleEsc);
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("click", handleClick);
+    document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener('click', handleClick);
-      document.removeEventListener('keydown', handleEsc);
+      document.removeEventListener("click", handleClick);
+      document.removeEventListener("keydown", handleEsc);
     };
   }, [onClose]);
 
@@ -104,16 +104,13 @@ export function useContextMenu() {
     position: { x: number; y: number } | null;
   }>({ nodeId: null, position: null });
 
-  const onNodeContextMenu = useCallback(
-    (event: React.MouseEvent, node: AppNode) => {
-      event.preventDefault();
-      setContextMenu({
-        nodeId: node.id,
-        position: { x: event.clientX, y: event.clientY },
-      });
-    },
-    []
-  );
+  const onNodeContextMenu = useCallback((event: React.MouseEvent, node: AppNode) => {
+    event.preventDefault();
+    setContextMenu({
+      nodeId: node.id,
+      position: { x: event.clientX, y: event.clientY },
+    });
+  }, []);
 
   const closeContextMenu = useCallback(() => {
     setContextMenu({ nodeId: null, position: null });

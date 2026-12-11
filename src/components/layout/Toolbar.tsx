@@ -1,16 +1,14 @@
-'use client';
-
-import { useRef, useState, useEffect } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { useFileTree } from '@/store/selectors';
-import { exportAsZip } from '@/lib/export/zipExporter';
-import { importFromZip } from '@/lib/import/zipImporter';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
-import { TemplateGallery } from './TemplateGallery';
-import { ValidationPanel } from './ValidationPanel';
-import { useThemeStore } from '@/hooks/useTheme';
+import { useRef, useState, useEffect } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { useFileTree } from "@/store/selectors";
+import { exportAsZip } from "@/lib/export/zipExporter";
+import { importFromZip } from "@/lib/import/zipImporter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { TemplateGallery } from "./TemplateGallery";
+import { ValidationPanel } from "./ValidationPanel";
+import { useThemeStore } from "@/hooks/useTheme";
 
 export function Toolbar() {
   const projectName = useProjectStore((s) => s.projectName);
@@ -24,15 +22,17 @@ export function Toolbar() {
 
   // Auto-load on mount
   useEffect(() => {
-    const saved = localStorage.getItem('claude-builder-project');
+    const saved = localStorage.getItem("claude-builder-project");
     if (saved) {
       try {
         const data = JSON.parse(saved);
         if (data.nodes?.length > 0) {
-          useProjectStore.getState().setProjectName(data.projectName || 'my-project');
+          useProjectStore.getState().setProjectName(data.projectName || "my-project");
           useProjectStore.setState({ nodes: data.nodes || [], edges: data.edges || [] });
         }
-      } catch { /* ignore corrupt data */ }
+      } catch {
+        /* ignore corrupt data */
+      }
     }
   }, []);
 
@@ -40,7 +40,10 @@ export function Toolbar() {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (nodes.length > 0) {
-        localStorage.setItem('claude-builder-project', JSON.stringify({ projectName, nodes, edges }));
+        localStorage.setItem(
+          "claude-builder-project",
+          JSON.stringify({ projectName, nodes, edges }),
+        );
         setAutoSaved(true);
         setTimeout(() => setAutoSaved(false), 2000);
       }
@@ -53,7 +56,7 @@ export function Toolbar() {
     try {
       await exportAsZip(tree);
     } catch (error) {
-      console.error('Export failed:', error);
+      console.error("Export failed:", error);
     } finally {
       setIsExporting(false);
     }
@@ -66,24 +69,24 @@ export function Toolbar() {
       nodes: state.nodes,
       edges: state.edges,
     };
-    localStorage.setItem('claude-builder-project', JSON.stringify(saveData));
+    localStorage.setItem("claude-builder-project", JSON.stringify(saveData));
   };
 
   const handleLoad = () => {
-    const saved = localStorage.getItem('claude-builder-project');
+    const saved = localStorage.getItem("claude-builder-project");
     if (!saved) return;
     try {
       const data = JSON.parse(saved);
-      useProjectStore.getState().setProjectName(data.projectName || 'my-project');
+      useProjectStore.getState().setProjectName(data.projectName || "my-project");
       useProjectStore.setState({ nodes: data.nodes || [], edges: data.edges || [] });
     } catch (error) {
-      console.error('Load failed:', error);
+      console.error("Load failed:", error);
     }
   };
 
   const handleClear = () => {
     useProjectStore.setState({ nodes: [], edges: [] });
-    useProjectStore.getState().setProjectName('my-project');
+    useProjectStore.getState().setProjectName("my-project");
   };
 
   const theme = useThemeStore((s) => s.theme);
@@ -94,7 +97,7 @@ export function Toolbar() {
   // UTF-8 safe base64 encode/decode helpers
   const utf8ToBase64 = (str: string): string => {
     const bytes = new TextEncoder().encode(str);
-    let binary = '';
+    let binary = "";
     for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
     return btoa(binary);
   };
@@ -109,18 +112,18 @@ export function Toolbar() {
   // Load project from URL hash on mount
   useEffect(() => {
     const hash = window.location.hash;
-    if (!hash || !hash.startsWith('#project=')) return;
+    if (!hash || !hash.startsWith("#project=")) return;
     try {
-      const encoded = hash.slice('#project='.length);
+      const encoded = hash.slice("#project=".length);
       const json = base64ToUtf8(decodeURIComponent(encoded));
       const data = JSON.parse(json);
       if (data.nodes && data.edges) {
         useProjectStore.setState({ nodes: data.nodes, edges: data.edges });
-        useProjectStore.getState().setProjectName(data.projectName || 'my-project');
-        window.history.replaceState(null, '', window.location.pathname);
+        useProjectStore.getState().setProjectName(data.projectName || "my-project");
+        window.history.replaceState(null, "", window.location.pathname);
       }
     } catch {
-      console.error('Failed to load project from URL');
+      console.error("Failed to load project from URL");
     }
   }, []);
 
@@ -135,15 +138,18 @@ export function Toolbar() {
     const encoded = utf8ToBase64(json);
     const url = `${window.location.origin}${window.location.pathname}#project=${encoded}`;
 
-    navigator.clipboard.writeText(url).then(() => {
-      setShareStatus('Link copied!');
-      setTimeout(() => setShareStatus(null), 2000);
-    }).catch(() => {
-      // Fallback: update URL hash directly
-      window.location.hash = `project=${encoded}`;
-      setShareStatus('URL updated!');
-      setTimeout(() => setShareStatus(null), 2000);
-    });
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setShareStatus("Link copied!");
+        setTimeout(() => setShareStatus(null), 2000);
+      })
+      .catch(() => {
+        // Fallback: update URL hash directly
+        window.location.hash = `project=${encoded}`;
+        setShareStatus("URL updated!");
+        setTimeout(() => setShareStatus(null), 2000);
+      });
   };
 
   const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -154,10 +160,10 @@ export function Toolbar() {
       useProjectStore.setState({ nodes: result.nodes, edges: result.edges });
       useProjectStore.getState().setProjectName(result.projectName);
     } catch (error) {
-      console.error('Import failed:', error);
+      console.error("Import failed:", error);
     }
     // Reset file input
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return (
@@ -165,7 +171,9 @@ export function Toolbar() {
       {/* Logo */}
       <div className="flex items-center gap-1.5 shrink-0">
         <span className="text-lg">🏗️</span>
-        <span className="font-bold text-gray-800 dark:text-gray-100 hidden lg:inline text-sm whitespace-nowrap">Claude Code Builder</span>
+        <span className="font-bold text-gray-800 dark:text-gray-100 hidden lg:inline text-sm whitespace-nowrap">
+          Claude Code Builder
+        </span>
       </div>
 
       <Separator orientation="vertical" className="h-6 shrink-0 hidden sm:block" />
@@ -185,7 +193,12 @@ export function Toolbar() {
       {/* Templates & Actions */}
       <div className="flex items-center gap-1 shrink-0">
         <TemplateGallery />
-        <Button variant="ghost" size="sm" className="text-xs hidden md:inline-flex" onClick={() => fileInputRef.current?.click()}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-xs hidden md:inline-flex"
+          onClick={() => fileInputRef.current?.click()}
+        >
           Import ZIP
         </Button>
         <input
@@ -195,7 +208,12 @@ export function Toolbar() {
           onChange={handleImport}
           className="hidden"
         />
-        <Button variant="ghost" size="sm" className="text-xs hidden md:inline-flex" onClick={handleClear}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-xs hidden md:inline-flex"
+          onClick={handleClear}
+        >
           Clear
         </Button>
       </div>
@@ -241,9 +259,16 @@ export function Toolbar() {
           Save
         </Button>
         {autoSaved && (
-          <span className="text-[10px] text-green-600 dark:text-green-400 animate-pulse whitespace-nowrap">auto-saved</span>
+          <span className="text-[10px] text-green-600 dark:text-green-400 animate-pulse whitespace-nowrap">
+            auto-saved
+          </span>
         )}
-        <Button variant="ghost" size="sm" className="text-xs px-1.5 hidden sm:inline-flex" onClick={handleLoad}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-xs px-1.5 hidden sm:inline-flex"
+          onClick={handleLoad}
+        >
           Load
         </Button>
         <Button
@@ -253,10 +278,10 @@ export function Toolbar() {
           onClick={handleShare}
           disabled={nodes.length === 0}
         >
-          {shareStatus || 'Share'}
+          {shareStatus || "Share"}
         </Button>
         <Button variant="ghost" size="sm" className="text-xs px-1.5" onClick={toggleTheme}>
-          {theme === 'light' ? '🌙' : '☀️'}
+          {theme === "light" ? "🌙" : "☀️"}
         </Button>
         <a
           href="https://github.com/mryesiller/claude-code-builder"
@@ -272,8 +297,13 @@ export function Toolbar() {
           </svg>
           <span className="hidden sm:inline">Star</span>
         </a>
-        <Button onClick={handleExport} disabled={isExporting || nodes.length === 0} size="sm" className="whitespace-nowrap">
-          {isExporting ? '...' : 'Export ZIP'}
+        <Button
+          onClick={handleExport}
+          disabled={isExporting || nodes.length === 0}
+          size="sm"
+          className="whitespace-nowrap"
+        >
+          {isExporting ? "..." : "Export ZIP"}
         </Button>
       </div>
     </div>

@@ -1,14 +1,18 @@
-'use client';
-
-import { useProjectStore } from '@/store/useProjectStore';
-import { type ChefData } from '@/lib/types';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { AVAILABLE_MODELS, PERMISSION_MODES } from '@/lib/constants';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useProjectStore } from "@/store/useProjectStore";
+import { type ChefData } from "@/lib/types";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { AVAILABLE_MODELS, PERMISSION_MODES } from "@/lib/constants";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function ChefEditor({ nodeId }: { nodeId: string }) {
   const nodes = useProjectStore((s) => s.nodes);
@@ -40,10 +44,14 @@ export function ChefEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Model</Label>
           <Select value={config.model} onValueChange={(v) => v && update({ model: v })}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {AVAILABLE_MODELS.map((m) => (
-                <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                <SelectItem key={m.value} value={m.value}>
+                  {m.label}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -74,12 +82,16 @@ export function ChefEditor({ nodeId }: { nodeId: string }) {
           <Label>Permission Mode</Label>
           <Select
             value={config.permissions.mode}
-            onValueChange={(v) => v && update({ permissions: { ...config.permissions, mode: v as ChefData['permissions']['mode'] } })}
+            onValueChange={(v) => v && update({ permissions: { ...config.permissions, mode: v } })}
           >
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {PERMISSION_MODES.map((m) => (
-                <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                <SelectItem key={m.value} value={m.value}>
+                  {m.label}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -87,10 +99,15 @@ export function ChefEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Allow Rules (one per line)</Label>
           <Textarea
-            value={config.permissions.allow.join('\n')}
-            onChange={(e) => update({
-              permissions: { ...config.permissions, allow: e.target.value.split('\n').filter(Boolean) }
-            })}
+            value={config.permissions.allow.join("\n")}
+            onChange={(e) =>
+              update({
+                permissions: {
+                  ...config.permissions,
+                  allow: e.target.value.split("\n").filter(Boolean),
+                },
+              })
+            }
             rows={4}
             className="font-mono text-sm"
             placeholder="Bash(git *)&#10;Bash(npm *)"
@@ -99,10 +116,15 @@ export function ChefEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Deny Rules (one per line)</Label>
           <Textarea
-            value={config.permissions.deny.join('\n')}
-            onChange={(e) => update({
-              permissions: { ...config.permissions, deny: e.target.value.split('\n').filter(Boolean) }
-            })}
+            value={config.permissions.deny.join("\n")}
+            onChange={(e) =>
+              update({
+                permissions: {
+                  ...config.permissions,
+                  deny: e.target.value.split("\n").filter(Boolean),
+                },
+              })
+            }
             rows={4}
             className="font-mono text-sm"
             placeholder="Bash(rm -rf /)"
@@ -121,15 +143,20 @@ export function ChefEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Environment Variables (KEY=VALUE, one per line)</Label>
           <Textarea
-            value={Object.entries(config.env).map(([k, v]) => `${k}=${v}`).join('\n')}
+            value={Object.entries(config.env)
+              .map(([k, v]) => `${k}=${v}`)
+              .join("\n")}
             onChange={(e) => {
               const env: Record<string, string> = {};
-              e.target.value.split('\n').filter(Boolean).forEach((line) => {
-                const idx = line.indexOf('=');
-                if (idx > 0) {
-                  env[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
-                }
-              });
+              e.target.value
+                .split("\n")
+                .filter(Boolean)
+                .forEach((line) => {
+                  const idx = line.indexOf("=");
+                  if (idx > 0) {
+                    env[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+                  }
+                });
               update({ env });
             }}
             rows={6}

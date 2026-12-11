@@ -1,11 +1,9 @@
-'use client';
-
-import { useState, useRef } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { MoreHorizontal } from 'lucide-react';
-import { MobileActionSheet } from './MobileActionSheet';
+import { useState, useRef } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { MoreHorizontal } from "lucide-react";
+import { MobileActionSheet } from "./MobileActionSheet";
 
 export function MobileToolbar() {
   const projectName = useProjectStore((s) => s.projectName);

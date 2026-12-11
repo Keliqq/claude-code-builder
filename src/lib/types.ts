@@ -4,52 +4,52 @@
 
 // --- Node Type Enum ---
 export type ClaudeNodeType =
-  | 'chef'
-  | 'agent'
-  | 'skill'
-  | 'command'
-  | 'tool'
-  | 'mcp'
-  | 'hook'
-  | 'memory'
-  | 'log'
-  | 'rule'
-  | 'plugin'
-  | 'env'
-  | 'team';
+  | "chef"
+  | "agent"
+  | "skill"
+  | "command"
+  | "tool"
+  | "mcp"
+  | "hook"
+  | "memory"
+  | "log"
+  | "rule"
+  | "plugin"
+  | "env"
+  | "team";
 
 // --- Hook Event Types (22+ events) ---
 export type HookEventType =
-  | 'SessionStart'
-  | 'InstructionsLoaded'
-  | 'UserPromptSubmit'
-  | 'PreToolUse'
-  | 'PermissionRequest'
-  | 'PostToolUse'
-  | 'PostToolUseFailure'
-  | 'Notification'
-  | 'SubagentStart'
-  | 'SubagentStop'
-  | 'Stop'
-  | 'StopFailure'
-  | 'TeammateIdle'
-  | 'TaskCompleted'
-  | 'ConfigChange'
-  | 'WorktreeCreate'
-  | 'WorktreeRemove'
-  | 'PreCompact'
-  | 'PostCompact'
-  | 'Elicitation'
-  | 'ElicitationResult'
-  | 'SessionEnd';
+  | "SessionStart"
+  | "InstructionsLoaded"
+  | "UserPromptSubmit"
+  | "PreToolUse"
+  | "PermissionRequest"
+  | "PostToolUse"
+  | "PostToolUseFailure"
+  | "Notification"
+  | "SubagentStart"
+  | "SubagentStop"
+  | "Stop"
+  | "StopFailure"
+  | "TeammateIdle"
+  | "TaskCompleted"
+  | "ConfigChange"
+  | "WorktreeCreate"
+  | "WorktreeRemove"
+  | "PreCompact"
+  | "PostCompact"
+  | "Elicitation"
+  | "ElicitationResult"
+  | "SessionEnd";
 
-export type HookHandlerType = 'command' | 'http' | 'prompt' | 'agent';
-export type PermissionMode = 'default' | 'acceptEdits' | 'dontAsk' | 'bypassPermissions' | 'plan';
-export type ModelChoice = 'sonnet' | 'opus' | 'haiku' | 'inherit' | string;
-export type EffortLevel = 'low' | 'medium' | 'high' | 'max';
-export type MemoryScope = 'user' | 'project' | 'local';
-export type McpServerType = 'stdio' | 'http' | 'sse' | 'ws';
-export type ToolScope = 'allow' | 'deny';
+export type HookHandlerType = "command" | "http" | "prompt" | "agent";
+export type PermissionMode = "default" | "acceptEdits" | "dontAsk" | "bypassPermissions" | "plan";
+export type ModelChoice = "sonnet" | "opus" | "haiku" | "inherit" | (string & {});
+export type EffortLevel = "low" | "medium" | "high" | "max";
+export type MemoryScope = "user" | "project" | "local";
+export type McpServerType = "stdio" | "http" | "sse" | "ws";
+export type ToolScope = "allow" | "deny";
 
 // --- Hook Configuration ---
 export interface HookHandler {
@@ -104,7 +104,7 @@ export interface AgentData {
   maxTurns?: number;
   background: boolean;
   effort: EffortLevel;
-  isolation?: 'worktree';
+  isolation?: "worktree";
   memory?: MemoryScope;
   skillNames: string[];
   mcpServerNames: string[];
@@ -121,7 +121,7 @@ export interface SkillData {
   allowedTools: string[];
   model?: ModelChoice;
   effort?: EffortLevel;
-  context?: 'fork';
+  context?: "fork";
   agent?: string;
   hooks: HookConfig;
   supportingFiles: Array<{
@@ -174,7 +174,7 @@ export interface MemoryData {
 export interface LogData {
   name: string;
   directory: string;
-  format: 'jsonl' | 'txt';
+  format: "jsonl" | "txt";
 }
 
 export interface RuleData {
@@ -203,7 +203,7 @@ export interface TeamData {
   name: string;
   description: string;
   agentNames: string[];
-  displayMode: 'in-process' | 'tmux' | 'split-panes';
+  displayMode: "in-process" | "tmux" | "split-panes";
 }
 
 // --- Discriminated Union ---
@@ -242,7 +242,7 @@ export interface CanvasEdge {
 // --- Generated File Tree ---
 export interface TreeEntry {
   name: string;
-  type: 'file' | 'directory';
+  type: "file" | "directory";
   content?: string;
   children?: TreeEntry[];
 }
@@ -250,7 +250,7 @@ export interface TreeEntry {
 // --- Chat ---
 export interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
   timestamp: number;
 }

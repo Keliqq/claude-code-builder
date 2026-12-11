@@ -1,21 +1,34 @@
-'use client';
-
-import { useState } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { type SkillData } from '@/lib/types';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { AVAILABLE_MODELS, EFFORT_LEVELS, AVAILABLE_TOOLS, POPULAR_SKILLS, SKILL_CATEGORIES } from '@/lib/constants';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { type SkillData } from "@/lib/types";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  AVAILABLE_MODELS,
+  EFFORT_LEVELS,
+  AVAILABLE_TOOLS,
+  POPULAR_SKILLS,
+  SKILL_CATEGORIES,
+} from "@/lib/constants";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 // Check if the skill has default/auto-generated config (not yet customized)
 function isDefaultSkill(config: SkillData): boolean {
-  return /^skill-[a-z0-9]{4}$/.test(config.name) || config.content.includes('Describe what this skill does');
+  return (
+    /^skill-[a-z0-9]{4}$/.test(config.name) ||
+    config.content.includes("Describe what this skill does")
+  );
 }
 
 export function SkillEditor({ nodeId }: { nodeId: string }) {
@@ -26,16 +39,16 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
   const matchedSkill = POPULAR_SKILLS.find((s) => s.prefill.name === config.name);
   const [copied, setCopied] = useState(false);
 
-  const [activeTab, setActiveTab] = useState(isDefaultSkill(config) ? 'browse' : 'general');
-  const [skillFilter, setSkillFilter] = useState<string>('all');
-  const [skillSearch, setSkillSearch] = useState('');
+  const [activeTab, setActiveTab] = useState(isDefaultSkill(config) ? "browse" : "general");
+  const [skillFilter, setSkillFilter] = useState<string>("all");
+  const [skillSearch, setSkillSearch] = useState("");
 
   const update = (partial: Partial<SkillData>) => {
     updateNodeConfig(nodeId, partial);
   };
 
   const filteredSkills = POPULAR_SKILLS.filter((skill) => {
-    if (skillFilter !== 'all' && skill.category !== skillFilter) return false;
+    if (skillFilter !== "all" && skill.category !== skillFilter) return false;
     if (skillSearch) {
       const q = skillSearch.toLowerCase();
       return skill.name.toLowerCase().includes(q) || skill.description.toLowerCase().includes(q);
@@ -43,13 +56,13 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
     return true;
   });
 
-  const applySkill = (skill: typeof POPULAR_SKILLS[number]) => {
+  const applySkill = (skill: (typeof POPULAR_SKILLS)[number]) => {
     // Full reset: clear old config and apply prefill cleanly
     const fullConfig: SkillData = {
       name: skill.prefill.name || config.name,
-      description: skill.prefill.description || '',
-      content: skill.prefill.content || '',
-      allowedTools: skill.prefill.allowedTools || ['Read', 'Grep', 'Glob'],
+      description: skill.prefill.description || "",
+      content: skill.prefill.content || "",
+      allowedTools: skill.prefill.allowedTools || ["Read", "Grep", "Glob"],
       argumentHint: undefined,
       disableModelInvocation: false,
       userInvocable: true,
@@ -61,11 +74,15 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
       supportingFiles: [],
     };
     update(fullConfig);
-    setActiveTab('general');
+    setActiveTab("general");
   };
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+    <Tabs
+      value={activeTab}
+      onValueChange={(value) => value && setActiveTab(value)}
+      className="space-y-4"
+    >
       <TabsList>
         <TabsTrigger value="browse">Browse</TabsTrigger>
         <TabsTrigger value="general">General</TabsTrigger>
@@ -75,7 +92,9 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
 
       <TabsContent value="browse" className="space-y-4">
         <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
-          <span className="font-semibold">Skill Templates</span> — Selecting a skill pre-fills your node with representative instructions. For the full community skill, install it in your project after export.
+          <span className="font-semibold">Skill Templates</span> — Selecting a skill pre-fills your
+          node with representative instructions. For the full community skill, install it in your
+          project after export.
         </div>
         <div className="space-y-3">
           <Input
@@ -88,7 +107,7 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
             {SKILL_CATEGORIES.map((cat) => (
               <Badge
                 key={cat.value}
-                variant={skillFilter === cat.value ? 'default' : 'outline'}
+                variant={skillFilter === cat.value ? "default" : "outline"}
                 className="cursor-pointer text-xs"
                 onClick={() => setSkillFilter(cat.value)}
               >
@@ -109,11 +128,19 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
                 <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                   {skill.name}
                 </h4>
-                <Badge variant="outline" className="text-[10px] shrink-0">{skill.category}</Badge>
+                <Badge variant="outline" className="text-[10px] shrink-0">
+                  {skill.category}
+                </Badge>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1.5 line-clamp-2">{skill.description}</p>
-              <p className="text-[10px] text-gray-400 dark:text-gray-500 font-mono">{skill.owner}/{skill.repo}</p>
-              <p className="text-[10px] text-blue-500 dark:text-blue-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Click to use as template</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1.5 line-clamp-2">
+                {skill.description}
+              </p>
+              <p className="text-[10px] text-gray-400 dark:text-gray-500 font-mono">
+                {skill.owner}/{skill.repo}
+              </p>
+              <p className="text-[10px] text-blue-500 dark:text-blue-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                Click to use as template
+              </p>
             </div>
           ))}
           {filteredSkills.length === 0 && (
@@ -122,16 +149,23 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
         </div>
 
         <p className="text-xs text-gray-400 dark:text-gray-500">
-          Full install: <code className="bg-gray-100 dark:bg-gray-800 px-1 rounded">npx skills add owner/repo</code> after exporting your project.
+          Full install:{" "}
+          <code className="bg-gray-100 dark:bg-gray-800 px-1 rounded">
+            npx skills add owner/repo
+          </code>{" "}
+          after exporting your project.
         </p>
       </TabsContent>
 
       <TabsContent value="general" className="space-y-4">
         {matchedSkill && (
           <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-2.5 space-y-2">
-            <p className="text-xs font-semibold text-blue-700 dark:text-blue-400">Community Skill Template</p>
+            <p className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+              Community Skill Template
+            </p>
             <p className="text-xs text-blue-600 dark:text-blue-400/80">
-              This is pre-filled with representative content. To install the actual skill after export:
+              This is pre-filled with representative content. To install the actual skill after
+              export:
             </p>
             <div className="flex items-center gap-2">
               <code className="flex-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 px-2 py-1 rounded text-xs font-mono">
@@ -142,16 +176,19 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
                 size="sm"
                 className="text-xs shrink-0 h-7"
                 onClick={() => {
-                  navigator.clipboard.writeText(`npx skills add ${matchedSkill.owner}/${matchedSkill.repo}`);
+                  void navigator.clipboard.writeText(
+                    `npx skills add ${matchedSkill.owner}/${matchedSkill.repo}`,
+                  );
                   setCopied(true);
                   setTimeout(() => setCopied(false), 2000);
                 }}
               >
-                {copied ? 'Copied!' : 'Copy'}
+                {copied ? "Copied!" : "Copy"}
               </Button>
             </div>
             <p className="text-[10px] text-blue-500 dark:text-blue-500/70">
-              Installing the real skill will replace the SKILL.md content with the community version.
+              Installing the real skill will replace the SKILL.md content with the community
+              version.
             </p>
           </div>
         )}
@@ -159,7 +196,9 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
           <Label>Skill Name (kebab-case)</Label>
           <Input
             value={config.name}
-            onChange={(e) => update({ name: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') })}
+            onChange={(e) =>
+              update({ name: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })
+            }
           />
         </div>
         <div className="space-y-2">
@@ -173,7 +212,7 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Argument Hint</Label>
           <Input
-            value={config.argumentHint || ''}
+            value={config.argumentHint || ""}
             onChange={(e) => update({ argumentHint: e.target.value || undefined })}
             placeholder="[filepath] [format]"
           />
@@ -184,7 +223,7 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
             {AVAILABLE_TOOLS.map((tool) => (
               <Badge
                 key={tool}
-                variant={config.allowedTools.includes(tool) ? 'default' : 'outline'}
+                variant={config.allowedTools.includes(tool) ? "default" : "outline"}
                 className="cursor-pointer"
                 onClick={() => {
                   if (config.allowedTools.includes(tool)) {
@@ -205,11 +244,16 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
         <div className="space-y-2">
           <Label>Skill Instructions (markdown)</Label>
           <p className="text-xs text-gray-500">
-            Use $ARGUMENTS, $0, $1 for args. ${'{CLAUDE_SKILL_DIR}'} for skill directory.
+            Use $ARGUMENTS, $0, $1 for args. ${"{CLAUDE_SKILL_DIR}"} for skill directory.
           </p>
           {matchedSkill && (
             <p className="text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded px-2 py-1.5">
-              This content is a curated template. The actual <code className="font-mono">{matchedSkill.owner}/{matchedSkill.repo}</code> skill may have different instructions. Customize freely or install the real skill to replace.
+              This content is a curated template. The actual{" "}
+              <code className="font-mono">
+                {matchedSkill.owner}/{matchedSkill.repo}
+              </code>{" "}
+              skill may have different instructions. Customize freely or install the real skill to
+              replace.
             </p>
           )}
           <Textarea
@@ -231,7 +275,7 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
                 update({
                   supportingFiles: [
                     ...config.supportingFiles,
-                    { path: `file-${config.supportingFiles.length + 1}.md`, content: '' },
+                    { path: `file-${config.supportingFiles.length + 1}.md`, content: "" },
                   ],
                 });
               }}
@@ -245,7 +289,10 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
             </p>
           )}
           {config.supportingFiles.map((file, idx) => (
-            <div key={idx} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 space-y-2">
+            <div
+              key={idx}
+              className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 space-y-2"
+            >
               <div className="flex items-center gap-2">
                 <Input
                   value={file.path}
@@ -288,25 +335,31 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
 
       <TabsContent value="advanced" className="space-y-4">
         <div className="flex items-center gap-2">
-          <Switch checked={config.userInvocable} onCheckedChange={(v) => update({ userInvocable: v })} />
+          <Switch
+            checked={config.userInvocable}
+            onCheckedChange={(v) => update({ userInvocable: v })}
+          />
           <Label>User Invocable (show in / menu)</Label>
         </div>
         <div className="flex items-center gap-2">
-          <Switch checked={config.disableModelInvocation} onCheckedChange={(v) => update({ disableModelInvocation: v })} />
+          <Switch
+            checked={config.disableModelInvocation}
+            onCheckedChange={(v) => update({ disableModelInvocation: v })}
+          />
           <Label>Disable Model Auto-Invocation</Label>
         </div>
         <div className="flex items-center gap-2">
           <Switch
-            checked={config.context === 'fork'}
-            onCheckedChange={(v) => update({ context: v ? 'fork' : undefined })}
+            checked={config.context === "fork"}
+            onCheckedChange={(v) => update({ context: v ? "fork" : undefined })}
           />
           <Label>Fork Context (run in subagent)</Label>
         </div>
-        {config.context === 'fork' && (
+        {config.context === "fork" && (
           <div className="space-y-2">
             <Label>Agent Type for Fork</Label>
             <Input
-              value={config.agent || ''}
+              value={config.agent || ""}
               onChange={(e) => update({ agent: e.target.value || undefined })}
               placeholder="Explore, Plan, general-purpose"
             />
@@ -314,24 +367,40 @@ export function SkillEditor({ nodeId }: { nodeId: string }) {
         )}
         <div className="space-y-2">
           <Label>Model Override</Label>
-          <Select value={config.model || 'none'} onValueChange={(v) => v && update({ model: v === 'none' ? undefined : v })}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+          <Select
+            value={config.model || "none"}
+            onValueChange={(v) => v && update({ model: v === "none" ? undefined : v })}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="none">Inherit</SelectItem>
               {AVAILABLE_MODELS.map((m) => (
-                <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                <SelectItem key={m.value} value={m.value}>
+                  {m.label}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-2">
           <Label>Effort Override</Label>
-          <Select value={config.effort || 'none'} onValueChange={(v) => v && update({ effort: v === 'none' ? undefined : v as SkillData['effort'] })}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+          <Select
+            value={config.effort || "none"}
+            onValueChange={(v) =>
+              v && update({ effort: v === "none" ? undefined : (v as SkillData["effort"]) })
+            }
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="none">Inherit</SelectItem>
               {EFFORT_LEVELS.map((e) => (
-                <SelectItem key={e.value} value={e.value}>{e.label}</SelectItem>
+                <SelectItem key={e.value} value={e.value}>
+                  {e.label}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>

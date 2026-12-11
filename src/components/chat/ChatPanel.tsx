@@ -1,17 +1,21 @@
-'use client';
-
-import { useState, useRef, useEffect } from 'react';
-import { useProjectStore } from '@/store/useProjectStore';
-import { serializeProjectContext } from '@/store/selectors';
-import { type ChatMessage } from '@/lib/types';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { useState, useRef, useEffect } from "react";
+import { useProjectStore } from "@/store/useProjectStore";
+import { serializeProjectContext } from "@/store/selectors";
+import { type ChatMessage } from "@/lib/types";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export function ChatPanel({ width = 320 }: { width?: number }) {
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const messages = useProjectStore((s) => s.chatMessages);
@@ -21,11 +25,11 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
   const nodes = useProjectStore((s) => s.nodes);
   const edges = useProjectStore((s) => s.edges);
   const projectName = useProjectStore((s) => s.projectName);
-  const [keyInput, setKeyInput] = useState('');
+  const [keyInput, setKeyInput] = useState("");
 
   useEffect(() => {
     // Load API key from localStorage
-    const saved = localStorage.getItem('claude-api-key');
+    const saved = localStorage.getItem("claude-api-key");
     if (saved) setApiKey(saved);
   }, [setApiKey]);
 
@@ -37,8 +41,8 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
 
   const saveApiKey = () => {
     setApiKey(keyInput);
-    localStorage.setItem('claude-api-key', keyInput);
-    setKeyInput('');
+    localStorage.setItem("claude-api-key", keyInput);
+    setKeyInput("");
   };
 
   const sendMessage = async () => {
@@ -46,20 +50,20 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
 
     const userMsg: ChatMessage = {
       id: `msg_${Date.now()}`,
-      role: 'user',
+      role: "user",
       content: input.trim(),
       timestamp: Date.now(),
     };
     addMessage(userMsg);
-    setInput('');
+    setInput("");
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
+      const response = await fetch("/api/chat", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
+          "Content-Type": "application/json",
+          "x-api-key": apiKey,
         },
         body: JSON.stringify({
           messages: [...messages, userMsg].map((m) => ({
@@ -77,16 +81,16 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
       const data = await response.json();
       const assistantMsg: ChatMessage = {
         id: `msg_${Date.now()}_res`,
-        role: 'assistant',
-        content: data.content || 'No response',
+        role: "assistant",
+        content: data.content || "No response",
         timestamp: Date.now(),
       };
       addMessage(assistantMsg);
     } catch (error) {
       const errorMsg: ChatMessage = {
         id: `msg_${Date.now()}_err`,
-        role: 'assistant',
-        content: `Error: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        role: "assistant",
+        content: `Error: ${error instanceof Error ? error.message : "Unknown error"}`,
         timestamp: Date.now(),
       };
       addMessage(errorMsg);
@@ -96,14 +100,15 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
   };
 
   return (
-    <div className="border-l border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col flex-shrink-0" style={{ width }}>
+    <div
+      className="border-l border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col flex-shrink-0"
+      style={{ width }}
+    >
       <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-200">Agent Chat</h2>
         <Dialog>
-          <DialogTrigger
-            render={<Button variant="ghost" size="sm" className="text-xs" />}
-          >
-            {apiKey ? '🔑 Key Set' : '⚙️ Set API Key'}
+          <DialogTrigger render={<Button variant="ghost" size="sm" className="text-xs" />}>
+            {apiKey ? "🔑 Key Set" : "⚙️ Set API Key"}
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -119,7 +124,9 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
                 value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
               />
-              <Button onClick={saveApiKey} className="w-full">Save Key</Button>
+              <Button onClick={saveApiKey} className="w-full">
+                Save Key
+              </Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -130,17 +137,17 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
         <div className="space-y-3">
           {messages.length === 0 && (
             <p className="text-sm text-gray-400 dark:text-gray-500 text-center mt-8">
-              Ask questions about your Claude Code project.
-              Get help creating skills, commands, and agents.
+              Ask questions about your Claude Code project. Get help creating skills, commands, and
+              agents.
             </p>
           )}
           {messages.map((msg) => (
             <div
               key={msg.id}
               className={`text-sm rounded-lg p-2.5 ${
-                msg.role === 'user'
-                  ? 'bg-blue-50 dark:bg-blue-950 text-blue-900 dark:text-blue-200 ml-4'
-                  : 'bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-200 mr-4'
+                msg.role === "user"
+                  ? "bg-blue-50 dark:bg-blue-950 text-blue-900 dark:text-blue-200 ml-4"
+                  : "bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-200 mr-4"
               }`}
             >
               <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -163,7 +170,9 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
             className="w-full text-xs"
             disabled={isLoading}
             onClick={() => {
-              setInput('Review my current project structure and suggest improvements. Are there any missing components, best practice violations, or optimization opportunities?');
+              setInput(
+                "Review my current project structure and suggest improvements. Are there any missing components, best practice violations, or optimization opportunities?",
+              );
             }}
           >
             💡 Suggest Improvements
@@ -171,16 +180,16 @@ export function ChatPanel({ width = 320 }: { width?: number }) {
         )}
         <div className="flex gap-2">
           <Textarea
-            placeholder={apiKey ? 'Ask about Claude Code...' : 'Set API key first'}
+            placeholder={apiKey ? "Ask about Claude Code..." : "Set API key first"}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={!apiKey || isLoading}
             className="resize-none text-sm"
             rows={2}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
-                sendMessage();
+                void sendMessage();
               }
             }}
           />

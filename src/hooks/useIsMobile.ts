@@ -1,6 +1,4 @@
-'use client';
-
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 const MOBILE_BREAKPOINT = 768;
 
@@ -13,8 +11,8 @@ export function useIsMobile(): boolean {
       setIsMobile(e.matches);
     };
     onChange(mql);
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
   }, []);
 
   return isMobile;
